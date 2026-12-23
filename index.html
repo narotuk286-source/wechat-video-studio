@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="视频号 AI 运营助手手机网页原型">
+<link rel="manifest" href="manifest.webmanifest">
+<title>视频号 AI 运营助手</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--text:#eef4ff;--muted:#9aabc4;--line:#2a3a53;--accent:#7cafff;--green:#6bd6a2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2c 55%,#0b1220);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#0c1525ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:750}.tag{font-size:11px;color:#a9c8ff;border:1px solid #38547d;padding:3px 8px;border-radius:99px}
+main{max-width:760px;margin:auto;padding:18px 14px 96px}.hello{margin:8px 2px 18px}.hello h1{font-size:25px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px}.tab.active{background:#1c3454;border-color:#5c8ed2;color:white}
+.panel{background:linear-gradient(145deg,#152238,#111c2e);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0002}
+h2{font-size:17px;margin:0 0 12px}label{display:block;color:#c7d5e8;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #344761;background:#0c1728;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:210px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;background:#376fc0;color:white;font-weight:650;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:#24344b;color:#dce8fa;border:1px solid #3a4e69}button.ghost{background:transparent;border:1px solid var(--line);color:#d7e4f6}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;min-height:90px}.tile b{display:block;margin:5px 0}.tile small{color:var(--muted)}
+.statrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.statrow:last-child{border:0}
+.notice{border-left:3px solid #e3b65f;background:#2b281e;padding:10px 12px;border-radius:8px;color:#f3dfb7;font-size:12px;margin:12px 0}
+.good{color:var(--green)}.hidden{display:none!important}.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#101b2b}.item strong{display:block}.item small{color:var(--muted)}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b1423eF;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;backdrop-filter:blur(10px)}
+@media(min-width:600px){main{padding-top:28px}.tabs{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">🎬 视频号 AI 运营助手</div><span class="tag">手机网页 V1.1</span></div></header>
+<main>
+<section class="hello"><h1>你好，创作者 👋</h1><div class="muted">选题 · 脚本 · 配音辅助 · 审核 · 作品管理</div></section>
+<nav class="tabs">
+<button class="tab active" data-page="home">首页</button>
+<button class="tab" data-page="create">创作</button>
+<button class="tab" data-page="library">作品库</button>
+<button class="tab" data-page="review">发布审核</button>
+</nav>
+<section id="home" class="page">
+<div class="grid">
+<div class="tile" data-go="create">💡<b>智能写脚本</b><small>输入主题生成口播稿</small></div>
+<div class="tile" data-go="create">🎙️<b>配音辅助</b><small>调用手机语音朗读</small></div>
+<div class="tile" data-go="create">📝<b>字幕导出</b><small>生成 SRT 字幕文件</small></div>
+<div class="tile" data-go="library">🗂️<b>作品管理</b><small>本机保存创作记录</small></div>
+</div>
+<div class="panel"><h2>📊 创作概况</h2><div class="statrow"><span class="muted">本机保存作品</span><b id="count">0 条</b></div><div class="statrow"><span class="muted">已标记发布</span><b id="published">0 条</b></div><div class="statrow"><span class="muted">本月收益</span><b>暂未接入数据</b></div><p class="muted">收益和播放数据需要你从视频号后台手动记录；本版本不会读取账号后台。</p></div>
+<div class="notice">当前为本地网页原型。作品保存在这台手机当前浏览器中；清除浏览器数据可能导致记录丢失，请定期导出备份。</div>
+</section>
+<section id="create" class="page hidden">
+<div class="panel"><h2>① 生成短视频脚本</h2>
+<label for="topic">视频主题</label><input id="topic" placeholder="例如：AI 智能体能做什么？">
+<label for="style">内容风格</label><select id="style"><option>通俗科普</option><option>科技新闻解读</option><option>冷知识</option><option>工具教程</option><option>观点分析</option></select>
+<label for="duration">目标时长</label><select id="duration"><option value="30">30 秒</option><option value="45" selected>45 秒</option><option value="60">60 秒</option><option value="90">90 秒</option></select>
+<div class="actions"><button id="generate">✨ 生成演示脚本</button></div>
+<p class="muted">说明：此版本内置模板生成，不调用付费 AI 接口。联网 AI 模型接入将在后续版本通过安全后端完成。</p>
+</div>
+<div class="panel"><h2>② 编辑文案</h2><label for="draftTitle">标题</label><input id="draftTitle" placeholder="视频标题"><label for="script">口播稿 / 分镜 / 标签</label><textarea id="script" placeholder="生成或粘贴脚本后，在这里编辑……"></textarea>
+<div class="actions"><button id="save">保存作品</button><button class="secondary" id="copy">复制文案</button><button class="secondary" id="downloadTxt">下载 TXT</button></div></div>
+<div class="panel"><h2>③ 配音与字幕</h2><p class="muted">可使用手机系统中文语音试听口播。不同安卓浏览器支持情况可能不同。</p><div class="actions"><button id="speak">🔊 朗读口播稿</button><button class="secondary" id="stopSpeak">停止朗读</button><button class="secondary" id="srt">下载 SRT 字幕</button></div><div class="notice">手机语音朗读是试听功能，不会自动导出 MP3。视频合成需后续连接安全的云端或本地处理服务。</div></div>
+</section>
+<section id="library" class="page hidden"><div class="panel"><h2>🗂️ 我的作品</h2><div class="actions"><button class="secondary" id="exportAll">导出作品备份 JSON</button></div><div id="items"></div></div></section>
+<section id="review" class="page hidden"><div class="panel"><h2>✅ 发布前检查</h2><p class="muted">每条视频发布前逐项确认。</p>
+<div id="checks"></div><div class="notice">请核实事实和数据，确认图片、音乐、字体及视频素材有合法使用权。AI 合成内容按适用规定和平台要求进行标识。</div>
+<h2>官方发布入口</h2><a class="btn" href="https://channels.weixin.qq.com" target="_blank" rel="noopener">打开微信视频号助手 ↗</a><p class="muted">请本人登录并手动上传、确认发布。不要向第三方工具提供微信密码、Cookie 或扫码凭证。</p></div></section>
+</main>
+<footer>视频号 AI 运营助手 · V1.1 手机网页原型 · 作品数据仅保存在本机浏览器</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY="wx_video_studio_items_v1";
+let items=JSON.parse(localStorage.getItem(KEY)||"[]");
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));refresh();}
+function refresh(){$("count").textContent=items.length+" 条";$("published").textContent=items.filter(x=>x.status==="已发布").length+" 条";$("items").innerHTML=items.length?items.map((x,i)=>`<div class="item"><strong>${esc(x.title||"未命名作品")}</strong><small>${esc(x.date)} · ${esc(x.status)}</small><p>${esc(x.topic||"")}</p><div class="actions"><button class="secondary" onclick="loadItem(${i})">编辑</button><button class="ghost" onclick="changeStatus(${i})">更新状态</button><button class="ghost" onclick="removeItem(${i})">删除</button></div></div>`).join(""):'<p class="muted">还没有保存的作品。</p>';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function page(name){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==name));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===name));}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>page(b.dataset.go));
+$("generate").onclick=()=>{let t=$("topic").value.trim();if(!t){alert("请先输入视频主题");return;}let d=$("duration").value,s=$("style").value;$("draftTitle").value=t+"：这件事值得了解";$("script").value=`标题：${t}：这件事值得了解\n\n简介：用约${d}秒了解一个值得关注的知识点。\n\n口播稿：\n你有没有想过，${t}为什么值得关注？\n很多人看到这个话题，第一反应可能是它离自己很远。但真正重要的，是它背后的变化，以及它可能怎样影响我们的生活。\n我们可以先弄清楚三个问题：它是什么？它解决了什么问题？它还有哪些局限？\n看待新技术，既不要盲目追捧，也不要急着否定。了解原理、核对来源，再形成自己的判断，才是更可靠的方式。\n你怎么看这个话题？欢迎在评论区聊聊。\n\n分镜建议：\n1. 主题标题卡，快速提出问题。\n2. 关键词和概念解释，配合相关合法素材。\n3. 优势与局限对比，避免单方面宣传。\n4. 总结观点，提出互动问题。\n\n标签：#科技 #AI #科学知识\n\n人工核实：请补充可信来源、发布日期和关键事实。此模板是创作草稿，不是事实核查结果。`;};
+$("save").onclick=()=>{let script=$("script").value.trim();if(!script){alert("请先生成或输入文案");return;}items.unshift({topic:$("topic").value,title:$("draftTitle").value,script,status:"待审核",date:new Date().toLocaleString()});persist();alert("已保存在本机作品库");};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("script").value);alert("已复制");}catch(e){alert("复制失败，请长按文本手动复制");}};
+$("downloadTxt").onclick=()=>download(($("draftTitle").value||"视频脚本")+".txt",$("script").value,"text/plain;charset=utf-8");
+function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$("speak").onclick=()=>{if(!("speechSynthesis"in window)){alert("当前浏览器不支持系统语音朗读");return;}let text=$("script").value;let m=text.match(/口播稿[:：]\s*([\s\S]*?)(?:分镜建议|分镜[:：]|标签[:：]|人工核实|$)/);let u=new SpeechSynthesisUtterance(m?m[1]:text);u.lang="zh-CN";u.rate=1; speechSynthesis.cancel();speechSynthesis.speak(u);};
+$("stopSpeak").onclick=()=>window.speechSynthesis?.cancel();
+$("srt").onclick=()=>{let text=$("script").value;let m=text.match(/口播稿[:：]\s*([\s\S]*?)(?:分镜建议|分镜[:：]|标签[:：]|人工核实|$)/);let body=(m?m[1]:text).trim();let parts=body.split(/[。！？!?；;\n]/).map(x=>x.trim()).filter(Boolean);let sec=Number($("duration").value),step=sec/Math.max(parts.length,1);let stamp=t=>{let h=Math.floor(t/3600),mi=Math.floor(t%3600/60),s=Math.floor(t%60),ms=Math.floor((t%1)*1000);return [h,mi,s].map(x=>String(x).padStart(2,"0")).join(":")+","+String(ms).padStart(3,"0")};let out=parts.map((x,i)=>`${i+1}\n${stamp(i*step)} --> ${stamp((i+1)*step)}\n${x}`).join("\n\n");download("captions.srt","\ufeff"+out,"text/plain;charset=utf-8");};
+function loadItem(i){let x=items[i];$("topic").value=x.topic;$("draftTitle").value=x.title;$("script").value=x.script;page("create");}
+function changeStatus(i){let statuses=["待审核","已审核","已发布","需修改"];let n=(statuses.indexOf(items[i].status)+1)%statuses.length;items[i].status=statuses[n];persist();}
+function removeItem(i){if(confirm("确定删除这条本机记录？")){items.splice(i,1);persist();}}
+$("exportAll").onclick=()=>download("视频号作品备份.json",JSON.stringify(items,null,2),"application/json");
+const checklist=["事实、数字、日期已核实并保留可信来源","图片、音乐、字体和视频素材拥有合法使用权","未未经授权搬运他人作品，尊重肖像和隐私","AI 生成或合成内容按要求进行标识","标题准确，不夸大、不制造虚假信息","字幕无错别字，配音与画面匹配","封面清晰，比例和时长符合发布要求","涉及医疗、金融、法律等内容时已谨慎核验"];
+$("checks").innerHTML=checklist.map((x,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:7px 0"><input type="checkbox" style="width:19px;height:19px;flex:none" id="ck${i}"><span>${x}</span></label>`).join("");
+refresh();
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
